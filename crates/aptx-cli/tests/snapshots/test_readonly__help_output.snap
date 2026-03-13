@@ -1,0 +1,34 @@
+---
+source: crates/aptx-cli/tests/test_readonly.rs
+expression: stdout
+---
+A beautiful apt package manager
+
+Usage: aptx [OPTIONS] <COMMAND>
+
+Commands:
+  list         List packages based on package names
+  show         Show package details
+  search       Search in package descriptions
+  update       Update package lists
+  install      Install packages
+  reinstall    Reinstall packages
+  remove       Remove packages
+  autoremove   Remove packages that were automatically installed and are no longer needed
+  upgrade      Upgrade installed packages
+  download     Download package files without installing
+  depends      Show package dependencies
+  policy       Show version, priority, and origin of packages
+  clean        Clean the package cache
+  repair       Diagnose and repair broken packages
+  fetch        Test mirror speeds and find the fastest
+  history      Show transaction history
+  completions  Generate shell completions
+  self         Manage the aptx installation
+  help         Print this message or the help of the given subcommand(s)
+
+Options:
+      --log-level <LOG_LEVEL>  Log verbosity level (off, error, warn, info, debug, trace) [default: off]
+      --log-file <LOG_FILE>    Log file path [default: /var/log/aptx.log]
+  -h, --help                   Print help
+  -V, --version                Print version

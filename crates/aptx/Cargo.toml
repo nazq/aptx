@@ -1,0 +1,17 @@
+[package]
+name = "aptx"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Pure Rust interface to libapt-pkg"
+
+[dependencies]
+crossterm = "0.28"
+cxx = "1"
+libc = "0.2"
+owo-colors = "4"
+thiserror.workspace = true
+
+[build-dependencies]
+cxx-build = "1"

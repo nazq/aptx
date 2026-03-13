@@ -1,0 +1,6 @@
+---
+source: crates/aptx-cli/tests/test_readonly.rs
+expression: stdout
+---
+figlet
+  Depends: libc6 (>= 2.14)
