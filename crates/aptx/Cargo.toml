@@ -7,7 +7,7 @@ repository.workspace = true
 description = "Pure Rust interface to libapt-pkg"
 
 [dependencies]
-crossterm = "0.28"
+crossterm = "0.29"
 cxx = "1"
 libc = "0.2"
 owo-colors = "4"
