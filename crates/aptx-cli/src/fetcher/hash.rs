@@ -22,7 +22,7 @@ pub async fn sha256_file(path: &Path) -> io::Result<String> {
             hasher.update(&buf[..n]);
         }
 
-        Ok(format!("{:x}", hasher.finalize()))
+        Ok(hex::encode(hasher.finalize()))
     })
     .await
     .map_err(|e| io::Error::other(e.to_string()))?
