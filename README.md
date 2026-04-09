@@ -6,16 +6,43 @@
 
 A fast, beautiful apt package manager written in Rust. Drop-in replacement for `apt` with the UX polish of [nala](https://gitlab.com/volian/nala).
 
-## Quick start
+## Install
+
+### Quick install (Linux amd64)
 
 ```bash
-# Build from source
-sudo apt install libapt-pkg-dev pkg-config
-cargo build --release
-sudo cp target/release/aptx /usr/local/bin/
+curl -fsSL https://raw.githubusercontent.com/nazq/aptx/main/install.sh | sudo bash
+```
 
-# Or install to ~/.local/bin
-just install
+Installs to `/usr/local/bin/aptx`, ready for `sudo aptx install ...`.
+
+### Without piping to sudo
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/nazq/aptx/main/install.sh | bash
+```
+
+Installs to `~/.local/bin/aptx`. The script prints a single `sudo cp` command to copy it into place when you're ready:
+
+```bash
+sudo cp ~/.local/bin/aptx /usr/local/bin/
+```
+
+### Cargo (build from source)
+
+```bash
+sudo apt install libapt-pkg-dev pkg-config
+cargo install aptx-cli
+sudo cp ~/.cargo/bin/aptx /usr/local/bin/
+```
+
+### Manual download
+
+Grab the binary from the [latest release](https://github.com/nazq/aptx/releases/latest) and:
+
+```bash
+chmod +x aptx-amd64
+sudo mv aptx-amd64 /usr/local/bin/aptx
 ```
 
 ## Usage
@@ -88,8 +115,7 @@ See [docs/architecture.md](docs/architecture.md) for the full architecture overv
 ```
 crates/
   aptx/        — Core library: libapt-pkg FFI bridge (cxx)
-  aptx-fetch/  — Parallel HTTP range downloader (standalone)
-  aptx-cli/    — CLI binary: clap + tabled + owo-colors
+  aptx-cli/    — CLI binary: clap + tabled + owo-colors + parallel downloader
 ```
 
 ## Requirements
