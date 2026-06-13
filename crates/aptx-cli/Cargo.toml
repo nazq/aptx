@@ -13,7 +13,7 @@ path = "src/main.rs"
 [dependencies]
 aptx.workspace = true
 clap = { version = "4", features = ["derive"] }
-tabled = { version = "0.20", features = ["derive", "ansi"] }
+tabled = { version = "0.21", features = ["derive", "ansi"] }
 owo-colors = "4"
 anstream = "1.0"
 console = "0.16"
