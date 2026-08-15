@@ -22,8 +22,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libapt-pkg-dev pkg-config
       - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@just
       - name: Check
-        run: cargo check --workspace
+        run: just cargo-check
 
   test:
     name: Test
@@ -36,8 +37,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libapt-pkg-dev pkg-config
       - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@just
       - name: Run tests
-        run: cargo test --workspace
+        run: just test
 
   coverage:
     name: Coverage
@@ -53,8 +55,9 @@ jobs:
           sudo apt-get install -y libapt-pkg-dev pkg-config
       - uses: taiki-e/install-action@cargo-llvm-cov
       - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@just
       - name: Generate coverage
-        run: cargo llvm-cov --workspace --lcov --output-path lcov.info
+        run: just cov
       - uses: codecov/codecov-action@v6
         with:
           files: lcov.info
@@ -75,7 +78,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libapt-pkg-dev pkg-config
       - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@just
       - name: Clippy
-        run: cargo clippy --workspace -- -D warnings
+        run: just clippy
       - name: Rustfmt
-        run: cargo fmt -- --check
+        run: just fmt-check
