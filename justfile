@@ -1,6 +1,12 @@
 # aptx — A beautiful apt package manager
 # Usage: just <recipe>
 
+# Host-global build lock. Compile-heavy recipes serialize on it so
+# concurrent agents, CI runners, and interactive shells cannot thrash a
+# shared machine. It is a directory provisioned outside this repo; flock
+# creates it on hosts that lack one, so the prefix is a no-op elsewhere.
+BUILD_LOCK := env('HOST_BUILD_LOCK', '/run/lock/host-build')
+
 # Default: list recipes
 default:
     @just --list
@@ -9,11 +15,11 @@ default:
 
 # Build (debug)
 build:
-    cargo build --workspace
+    flock {{BUILD_LOCK}} cargo build --workspace
 
 # Build (release)
 release:
-    cargo build --release
+    flock {{BUILD_LOCK}} cargo build --release
 
 # Install to ~/.local/bin
 install: release
@@ -25,22 +31,26 @@ install: release
 # Run all checks (clippy + fmt check + tests)
 check: clippy fmt-check test
 
+# Type-check the workspace without producing binaries
+cargo-check:
+    flock {{BUILD_LOCK}} cargo check --workspace
+
 # Run tests
 test *args:
-    cargo test --workspace {{ args }}
+    flock {{BUILD_LOCK}} cargo test --workspace {{ args }}
 
 # Run tests with coverage (requires cargo-llvm-cov)
 cov:
-    cargo llvm-cov --workspace --lcov --output-path lcov.info
+    flock {{BUILD_LOCK}} cargo llvm-cov --workspace --lcov --output-path lcov.info
 
 # Run tests with coverage and open HTML report
 cov-html:
-    cargo llvm-cov --workspace --html
+    flock {{BUILD_LOCK}} cargo llvm-cov --workspace --html
     @echo "Report at target/llvm-cov/html/index.html"
 
 # Lint with clippy
 clippy:
-    cargo clippy --workspace -- -D warnings
+    flock {{BUILD_LOCK}} cargo clippy --workspace -- -D warnings
 
 # Check formatting
 fmt-check:
